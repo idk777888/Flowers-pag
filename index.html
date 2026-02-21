@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Attempt</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  transition: background 2s ease;
+}
+
+#door {
+  font-size: 80px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s ease, font-size 0.3s ease;
+}
+
+#text {
+  margin-top: 20px;
+  font-size: 22px;
+  min-height: 40px;
+  letter-spacing: 1px;
+  transition: opacity 0.5s ease;
+}
+
+#final {
+  position: absolute;
+  font-size: 52px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 2s ease, transform 2s ease;
+  text-shadow: 0 0 30px rgba(255,255,255,0.9);
+}
+
+.flower {
+  position: absolute;
+  font-size: 28px;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 20px rgba(255,255,255,0.7); }
+  50% { text-shadow: 0 0 40px rgba(255,255,255,1); }
+  100% { text-shadow: 0 0 20px rgba(255,255,255,0.7); }
+}
+</style>
+</head>
+<body>
+
+<div id="door">🚪</div>
+<div id="text">knock.</div>
+<div id="final">you. obviously.</div>
+
+<script>
+let knocks = 0;
+const door = document.getElementById("door");
+const text = document.getElementById("text");
+const final = document.getElementById("final");
+
+door.addEventListener("click", function() {
+  knocks++;
+
+  // Smooth grow
+  door.style.fontSize = (80 + knocks * 5) + "px";
+
+  // Smooth shake
+  let intensity = knocks * 2;
+  door.style.transform = 
+    "translate(" + (Math.random()*intensity-intensity/2) + "px," +
+                   (Math.random()*intensity-intensity/2) + "px)";
+
+  if (knocks === 1) text.innerHTML = "knock.";
+  if (knocks === 2) text.innerHTML = "knock knock.";
+  if (knocks === 3) text.innerHTML = "knock knock knock.";
+  if (knocks === 4) text.innerHTML = "still knocking.";
+  if (knocks === 5) text.innerHTML = "flower delivery.";
+  if (knocks === 6) text.innerHTML = "for who?";
+  if (knocks === 7) reveal();
+});
+
+function reveal() {
+
+  door.style.opacity = 0;
+  text.style.opacity = 0;
+
+  setTimeout(function() {
+
+    document.body.style.background =
+      "radial-gradient(circle at center, #ffd1dc, #ff69b4)";
+
+    door.style.display = "none";
+    text.style.display = "none";
+
+    // Elegant burst
+    for (let i = 0; i < 100; i++) {
+      let flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = ["🌸","🌷","🌼"][Math.floor(Math.random()*3)];
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animation = "floatUp 6s linear forwards";
+      document.body.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 6000);
+    }
+
+    setTimeout(function() {
+      final.style.opacity = 1;
+      final.style.transform = "scale(1.05)";
+      final.style.animation = "pulse 3s infinite";
+    }, 500);
+
+  }, 700);
+}
+</script>
+
+</body>
+  </html>
